@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Appeal Pro - generate a professional WhatsApp ban appeal email and open it directly in Gmail. Created by Zamin.">
+<meta name="author" content="Zamin">
+<title>UNBAN WEB | Zamin Mods</title>
+<link rel="icon" href="https://i.postimg.cc/W1Mgkzbm/file-00000000aa508210a8ea4c1b3cd5e794.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04110d; --panel:rgba(255,255,255,.05); --stroke:rgba(255,255,255,.11);
+  --text:#ecfbf3; --muted:#8fb5a4;
+  --g1:#25D366; --g2:#128C7E; --lime:#9dff6a; --aqua:#34e0c8; --sky:#38bdf8;
+  --gold1:#ffe08a; --gold2:#f5a623; --pink:#ff7ad9; --bubbleMe:#005c4b; --bubbleAi:#1f2c34;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-family:'Sora',Arial,sans-serif}
+svg.i{width:20px;height:20px;flex:none;display:block}
+
+/* ===== animated background ===== */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:radial-gradient(1300px 700px at 50% -10%,#0b3a2c 0%,transparent 60%),#04110d}
+.bg .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 20s ease-in-out infinite}
+.o1{width:520px;height:520px;background:var(--g1);top:-150px;left:-130px}
+.o2{width:460px;height:460px;background:var(--sky);bottom:-150px;right:-120px;animation-delay:-7s;opacity:.35}
+.o3{width:340px;height:340px;background:var(--lime);top:48%;left:58%;animation-delay:-12s;opacity:.28}
+.o4{width:320px;height:320px;background:var(--pink);top:10%;right:12%;animation-delay:-4s;opacity:.18}
+@keyframes drift{50%{transform:translate(70px,-60px) scale(1.18)}}
+.doodle{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.2px);background-size:26px 26px}
+.float{position:absolute;bottom:-60px;border-radius:18px 18px 18px 4px;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.35}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+/* ===== fixed top bar ===== */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:20;height:72px;
+  background:rgba(4,17,13,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--stroke)
+}
+.topin{width:100%;max-width:1160px;padding:0 16px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 0 28px rgba(37,211,102,.55)}
+.logo svg{width:24px;height:24px}
+.brand h2{font-size:18px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+.pro{font-family:'Sora';font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:7px;color:#3b2500;
+  background:linear-gradient(135deg,var(--gold1),var(--gold2));box-shadow:0 0 16px rgba(245,166,35,.55);display:inline-flex;gap:4px;align-items:center}
+.pro svg{width:11px;height:11px}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.brand small b{color:var(--gold1)}
+.nav{display:flex;gap:10px}
+.nbtn{display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:14px;text-decoration:none;color:#fff;font-weight:700;font-size:13.5px;
+  position:relative;overflow:hidden;transition:.25s;border:1px solid rgba(255,255,255,.15)}
+.nbtn.tg{background:linear-gradient(135deg,#2aabee,#1c7fc2);box-shadow:0 8px 24px rgba(42,171,238,.35)}
+.nbtn.yt{background:linear-gradient(135deg,#ff3b3b,#b80000);box-shadow:0 8px 24px rgba(255,59,59,.32)}
+.nbtn::after{content:"";position:absolute;top:0;left:-120%;width:80%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3.4s infinite}
+@keyframes shine{0%{left:-120%}55%,100%{left:140%}}
+.nbtn:hover{transform:translateY(-3px) scale(1.03)}
+
+.app{position:relative;z-index:2;width:100%;max-width:1160px;margin:0 auto;padding:100px 16px 46px}
+
+/* ===== hero ===== */
+.hero{text-align:center;margin:0 auto 28px;max-width:760px}
+.hero .badge{display:inline-flex;gap:8px;align-items:center;padding:7px 15px;border-radius:30px;font-size:12.5px;font-weight:700;
+  background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.4);color:#7ff2ac}
+.hero h1{font-size:clamp(30px,5vw,50px);font-weight:800;letter-spacing:-1.4px;line-height:1.1;margin:16px 0 12px;
+  background:linear-gradient(100deg,#fff,#9dff6a,#34e0c8,#38bdf8,#fff);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+@keyframes flow{to{background-position:250% 0}}
+.hero p{color:var(--muted);line-height:1.7;font-size:16px}
+.madeby{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:9px 18px;border-radius:30px;font-weight:700;font-size:14px;
+  background:linear-gradient(135deg,rgba(255,224,138,.16),rgba(245,166,35,.08));border:1px solid rgba(255,224,138,.4);color:var(--gold1)}
+
+/* ===== layout (fixed desktop) ===== */
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--panel);border:1px solid var(--stroke);border-radius:26px;overflow:hidden;position:relative;
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.panel.glow::before{content:"";position:absolute;inset:0;border-radius:26px;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--ang,0deg),#25D366,#34e0c8,#38bdf8,#ff7ad9,#ffe08a,#25D366);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;opacity:.9}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+
+/* ===== chat ===== */
+.chead{display:flex;align-items:center;gap:12px;padding:15px 20px;background:linear-gradient(135deg,rgba(7,94,84,.9),rgba(18,140,126,.75))}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:conic-gradient(from 0deg,#25D366,#34e0c8,#38bdf8,#ff7ad9,#ffe08a,#25D366);animation:spin2 5s linear infinite}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.avatar::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0b3a30}
+.avatar span{position:relative;z-index:1;animation:spin2 5s linear infinite reverse;display:flex}
+.cinfo{flex:1}
+.cinfo b{font-family:'Sora';font-size:15.5px;display:flex;align-items:center;gap:6px}
+.cinfo b svg{width:16px;height:16px}
+.cinfo .st{font-size:12px;color:#b8f3d4;display:flex;align-items:center;gap:6px}
+.online{width:8px;height:8px;border-radius:50%;background:#7dff9f;box-shadow:0 0 10px #7dff9f;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.6}}
+.restart{background:rgba(255,255,255,.12);border:none;color:#fff;width:40px;height:40px;border-radius:12px;cursor:pointer;display:grid;place-items:center;transition:.25s}
+.restart:hover{background:rgba(255,255,255,.22);transform:rotate(-90deg)}
+
+.progress{display:flex;gap:5px;padding:14px 20px 0}
+.progress span{flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.08)}
+.progress span.on{background:linear-gradient(90deg,#25D366,#34e0c8,#38bdf8)}
+.plabel{padding:7px 20px 0;font-size:12px;color:var(--muted);font-weight:700}
+
+.chat{height:470px;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1.2px,transparent 1.2px);background-size:22px 22px}
+.chat::-webkit-scrollbar{width:6px}.chat::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:6px}
+.msg{max-width:78%;padding:10px 14px 7px;border-radius:14px;font-size:15px;line-height:1.55;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.94)}}
+.msg.ai{background:var(--bubbleAi);border-top-left-radius:3px;align-self:flex-start;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.msg.me{background:linear-gradient(135deg,#00735e,#005c4b);border-top-right-radius:3px;align-self:flex-end;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.msg .tm{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:10.5px;color:#8fb5a4;margin-top:3px}
+.msg .tm svg{width:15px;height:15px}
+.typing{display:flex;gap:5px;padding:14px 16px;align-self:flex-start;background:var(--bubbleAi);border-radius:14px;border-top-left-radius:3px}
+.typing i{width:7px;height:7px;border-radius:50%;animation:bounce 1s infinite}
+.typing i:nth-child(1){background:var(--g1)}.typing i:nth-child(2){background:var(--aqua);animation-delay:.15s}.typing i:nth-child(3){background:var(--sky);animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-7px);opacity:1}}
+
+.chips{display:flex;flex-wrap:wrap;gap:9px;align-self:flex-start;animation:pop .4s ease both}
+.chip{padding:11px 17px;border-radius:30px;border:none;color:#fff;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;transition:.2s}
+.chip:nth-child(1){background:linear-gradient(135deg,#25D366,#128C7E)}
+.chip:nth-child(2){background:linear-gradient(135deg,#38bdf8,#2563eb)}
+.chip:nth-child(3){background:linear-gradient(135deg,#a78bfa,#7c3aed)}
+.chip:nth-child(4){background:linear-gradient(135deg,#fb923c,#e11d48)}
+.chip:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 10px 22px rgba(0,0,0,.4)}
+
+.composer{display:flex;gap:10px;padding:14px 16px;background:rgba(0,0,0,.25);border-top:1px solid var(--stroke)}
+.composer input{flex:1;background:#1f2c34;border:1.5px solid transparent;border-radius:26px;padding:14px 20px;color:#fff;font-family:inherit;font-size:15px;outline:none;transition:.2s}
+.composer input:focus{border-color:var(--g1);box-shadow:0 0 0 4px rgba(37,211,102,.18)}
+.composer input::placeholder{color:#5f8576}
+.sendb{width:50px;height:50px;border:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#25D366,#128C7E);transition:.2s;box-shadow:0 6px 18px rgba(37,211,102,.45)}
+.sendb:hover{transform:scale(1.1) rotate(-8deg)}
+.sendb:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ===== done screen ===== */
+.done{display:none;padding:26px 28px 28px;text-align:center;animation:pop .5s ease both}
+.done.show{display:block}
+.ring{position:relative;width:124px;height:124px;margin:2px auto 12px}
+.ring svg.rg{width:124px;height:124px;transform:rotate(-90deg)}
+.ring .tr{stroke:rgba(255,255,255,.1)}
+.ring .pg{stroke:url(#gRing);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:'Sora';font-size:40px;font-weight:800}
+.done h3{font-size:24px;font-weight:800;margin-bottom:6px}
+.done .sub{color:var(--muted);font-size:14.5px;line-height:1.6}
+.sum{margin:18px auto;width:100%;max-width:460px;text-align:left;border-radius:18px;padding:14px 18px;
+  background:linear-gradient(135deg,rgba(37,211,102,.12),rgba(56,189,248,.10));border:1px solid var(--stroke)}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:14px;border-bottom:1px dashed rgba(255,255,255,.1)}
+.sum div:last-child{border:none}
+.sum span{color:var(--muted)}.sum b{font-weight:700;text-align:right;word-break:break-word}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border-radius:15px;border:1px solid var(--stroke);background:var(--panel);color:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-3px);border-color:var(--g1)}
+.btn.main{background:linear-gradient(135deg,#25D366,#12a85a,#34e0c8);color:#032014;border:none;font-size:15.5px;padding:15px 26px;box-shadow:0 12px 30px rgba(37,211,102,.5);animation:breathe 2s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 14px 42px rgba(37,211,102,.85);transform:scale(1.03)}}
+.btn.warn{border-color:rgba(255,224,138,.4);color:var(--gold1)}
+.btn.sm{padding:9px 14px;font-size:12.5px;border-radius:12px}
+.manual{margin-top:16px;padding:14px;border-radius:16px;border:1px dashed rgba(255,224,138,.4);background:rgba(255,224,138,.05)}
+.manual p{font-size:12.8px;color:#e9d9a0;margin-bottom:10px;line-height:1.55}
+details{margin-top:16px;text-align:left}
+summary{cursor:pointer;color:var(--aqua);font-size:13.5px;font-weight:700;text-align:center;list-style:none}
+.mail{margin-top:10px;background:#050e0b;border:1px solid var(--stroke);border-radius:14px;padding:16px;font-size:13px;line-height:1.75;color:#c9e8d9;white-space:pre-wrap;max-height:240px;overflow:auto;font-family:Consolas,Menlo,monospace}
+#confetti{position:fixed;inset:0;z-index:60;pointer-events:none}
+
+/* ===== side ===== */
+.side{display:flex;flex-direction:column;gap:20px}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--stroke);font-weight:700;font-size:14.5px}
+.sh .l{display:flex;align-items:center;gap:9px}
+.sb{padding:16px 20px}
+.ch{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;text-decoration:none;color:#fff;margin-bottom:12px;position:relative;overflow:hidden;transition:.25s;border:1px solid rgba(255,255,255,.14)}
+.ch:last-child{margin-bottom:0}
+.ch:hover{transform:translateY(-3px) scale(1.015)}
+.ch.tg{background:linear-gradient(135deg,rgba(42,171,238,.35),rgba(28,127,194,.2))}
+.ch.yt{background:linear-gradient(135deg,rgba(255,59,59,.33),rgba(184,0,0,.18))}
+.ch .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;flex:none}
+.ch.tg .ic{background:linear-gradient(135deg,#2aabee,#1c7fc2);box-shadow:0 0 22px rgba(42,171,238,.6)}
+.ch.yt .ic{background:linear-gradient(135deg,#ff3b3b,#b80000);box-shadow:0 0 22px rgba(255,59,59,.55)}
+.ch .ic svg{width:27px;height:27px}
+.ch .tx{flex:1;min-width:0}
+.ch .tx b{display:flex;align-items:center;gap:7px;font-family:'Sora';font-size:15px}
+.ch .tx b svg{width:15px;height:15px}
+.ch .tx span{font-size:12.5px;color:#cfe7dc}
+.ch .go{font-size:12px;font-weight:800;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.18)}
+.tip{display:flex;gap:11px;padding:11px 0;border-bottom:1px dashed var(--stroke);font-size:13.8px;color:#bfe0d0;line-height:1.55}
+.tip:last-child{border:none}.tip svg{margin-top:2px}
+.empty{color:var(--muted);font-size:13.5px}
+.log{padding:12px 13px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--stroke);margin-bottom:9px;font-size:13px}
+.log .t{display:flex;justify-content:space-between;font-weight:700;font-size:12.8px}
+.log .cd{margin-top:6px;font-size:12.3px;display:flex;gap:6px;align-items:center}
+.log .cd svg{width:16px;height:16px}
+.cd.wait{color:var(--gold1)}.cd.ok{color:var(--g1)}
+.link{background:none;border:none;color:var(--muted);font-size:12.5px;cursor:pointer;text-decoration:underline;font-family:inherit}
+
+.notice{margin-top:22px;padding:16px 20px;border-radius:16px;font-size:13.2px;line-height:1.75;color:#e9d9a0;background:rgba(255,224,138,.06);border:1px solid rgba(255,224,138,.28);display:flex;gap:12px}
+.notice svg{margin-top:2px}
+footer{text-align:center;margin-top:28px;font-size:13px;color:var(--muted);line-height:1.9}
+footer b{background:linear-gradient(90deg,#25D366,#34e0c8,#ffe08a);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:15px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,100px);padding:12px 22px;border-radius:14px;background:#0b3a2c;border:1px solid var(--g1);color:#7ff2ac;font-weight:700;font-size:14px;transition:.35s;z-index:99}
+.toast.show{transform:translate(-50%,0)}
+
+/* ===== How to Use guide card ===== */
+.guide{margin-bottom:20px}
+.guide .sh{padding:18px 24px}
+.gsteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:20px 24px 24px}
+.gs{position:relative;padding:18px 16px 16px;border-radius:18px;border:1px solid var(--stroke);background:rgba(255,255,255,.035);transition:.25s}
+.gs:hover{transform:translateY(-4px);border-color:rgba(37,211,102,.55);background:rgba(37,211,102,.07)}
+.gs .num{position:absolute;top:-12px;left:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-family:'Sora';font-weight:800;font-size:13px;color:#032014;background:linear-gradient(135deg,#25D366,#34e0c8);box-shadow:0 0 16px rgba(37,211,102,.6)}
+.gs .gi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-bottom:12px;background:rgba(255,255,255,.07)}
+.gs h4{font-family:'Sora';font-size:14.5px;margin-bottom:6px}
+.gs p{font-size:13px;line-height:1.6;color:var(--muted)}
+.gtip{margin:0 24px 22px;padding:12px 16px;border-radius:14px;font-size:13px;line-height:1.65;color:#bfe0d0;
+  background:rgba(37,211,102,.08);border:1px dashed rgba(37,211,102,.4);display:flex;gap:10px;align-items:flex-start}
+.gtip svg{margin-top:2px}
+
+/* ===== menu button + side drawer ===== */
+.menubtn{display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(135deg,rgba(37,211,102,.3),rgba(56,189,248,.25));color:#fff;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;transition:.25s}
+.menubtn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(37,211,102,.3)}
+.menubtn em{font-style:normal}
+.overlay{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.3s}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:80;width:350px;max-width:88vw;transform:translateX(105%);
+  transition:transform .35s cubic-bezier(.2,.9,.3,1);background:linear-gradient(180deg,#08281e,#04110d 70%);border-left:1px solid var(--stroke);
+  display:flex;flex-direction:column;overflow-y:auto;box-shadow:-30px 0 80px rgba(0,0,0,.6)}
+.drawer.show{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--stroke)}
+.dh .brand h2{font-size:16px}
+.dclose{width:40px;height:40px;border-radius:12px;border:none;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.dclose:hover{background:rgba(255,255,255,.2);transform:rotate(90deg)}
+.dsec{padding:18px 20px 6px;font-family:'Sora';font-size:11px;letter-spacing:1.6px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.dlink{display:flex;align-items:center;gap:13px;padding:13px 20px;color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;cursor:pointer;
+  border:none;background:none;width:100%;text-align:left;font-family:inherit;transition:.2s}
+.dlink:hover{background:rgba(37,211,102,.12);padding-left:26px}
+.dlink .ext{margin-left:auto;opacity:.6}
+.dchan{padding:6px 20px 4px}
+.dfoot{margin-top:auto;padding:18px 20px 22px;border-top:1px solid var(--stroke);font-size:12.5px;color:var(--muted);text-align:center;line-height:1.8}
+.dfoot b{color:var(--gold1)}
+
+/* ===== report types + faq ===== */
+#guide,#types,#faq,#trackerPanel{scroll-margin-top:92px}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:20px 24px 24px}
+.tc{padding:16px;border-radius:18px;border:1px solid var(--stroke);background:rgba(255,255,255,.035);transition:.25s}
+.tc:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.07)}
+.tc .tci{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px;background:rgba(255,255,255,.07)}
+.tc h4{font-family:'Sora';font-size:14px;margin-bottom:5px}
+.tc p{font-size:12.6px;line-height:1.55;color:var(--muted)}
+.fq{margin:0;padding:15px 24px;border-bottom:1px dashed var(--stroke);text-align:left}
+.fq:last-child{border-bottom:none}
+.fq summary{text-align:left;color:var(--text);font-size:14.5px;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.fq summary::after{content:"+";color:var(--g1);font-size:20px;line-height:1;transition:.2s}
+.fq[open] summary::after{transform:rotate(45deg)}
+.fq p{margin-top:9px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.speed{margin:0 auto 6px;max-width:460px;padding:12px 15px;border-radius:14px;font-size:12.8px;line-height:1.7;color:#cfe9dc;text-align:left;
+  background:rgba(56,189,248,.08);border:1px dashed rgba(56,189,248,.4)}
+.speed b{color:#7dd3fc}
+.speed i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--g1);color:#032014;font-weight:800;font-size:11px;margin:0 2px}
+.chip:nth-child(5){background:linear-gradient(135deg,#f472b6,#be185d)}
+.chip:nth-child(6){background:linear-gradient(135deg,#14b8a6,#0f766e)}
+.chip:nth-child(7){background:linear-gradient(135deg,#eab308,#a16207)}
+
+/* ===== compact how-to ===== */
+.gshort{list-style:none;padding:8px 24px 14px;margin:0}
+.gshort li{display:flex;align-items:center;gap:13px;padding:10px 0;border-bottom:1px dashed var(--stroke);font-size:14px;line-height:1.5;color:#d4ede1}
+.gshort li:last-child{border-bottom:none}
+.gshort li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:'Sora';font-size:12.5px;font-weight:800;color:#032014;
+  background:linear-gradient(135deg,#25D366,#34e0c8);box-shadow:0 0 14px rgba(37,211,102,.45)}
+.gshort li em{font-style:normal;font-weight:800;color:var(--g1)}
+
+/* ===== logo image ===== */
+.logo.logoimg{background:#0b3a30;overflow:hidden;padding:0}
+.logo.logoimg img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar img{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;object-fit:cover;animation:spin2 5s linear infinite reverse}
+
+/* ===== responsive ===== */
+@media(max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .gsteps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .topbar{height:64px}
+  .brand h2{font-size:15px}
+  .brand small{font-size:11px}
+  .logo{width:38px;height:38px}
+  .nbtn{padding:10px 12px;font-size:0;gap:0}
+  .app{padding-top:86px}
+  .gsteps{grid-template-columns:minmax(0,1fr);padding:20px 16px 22px}
+  .tgrid{grid-template-columns:minmax(0,1fr);padding:20px 16px 22px}
+  .fq{padding:14px 16px}
+  .menubtn{padding:10px 14px}
+  .gtip{margin:0 16px 18px}
+  .gshort{padding:6px 16px 12px}
+  .chat{height:400px}
+  .msg{max-width:90%}
+  .done{padding:22px 16px}
+  .ch .go{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff2ac"/><stop offset="1" stop-color="#25D366"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f5a623"/></linearGradient>
+    <linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+    <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25D366"/><stop offset=".5" stop-color="#34e0c8"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="bg">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
+  <div class="doodle"></div><div id="floaters"></div>
+</div>
+<canvas id="confetti"></canvas>
+
+<!-- fixed top bar -->
+<div class="topbar"><div class="topin">
+  <div class="brand">
+    <div class="logo logoimg"><img src="https://i.postimg.cc/W1Mgkzbm/file-00000000aa508210a8ea4c1b3cd5e794.png" alt="UNBAN WEB logo" onerror="this.parentNode.style.background='linear-gradient(135deg,#25D366,#128C7E)';this.parentNode.innerHTML=icon('chat','#fff')"></div>
+    <div>
+      <h2>UNBAN WEB <span class="pro"><span data-i="crown" data-c="#3b2500"></span>PREMIUM</span></h2>
+      <small>Website created by <b>Zamin</b></small>
+    </div>
+  </div>
+  <button class="menubtn" onclick="openMenu()" aria-label="Open menu"><span data-i="menu" data-c="#fff"></span><em>Menu</em></button>
+</div></div>
+
+<div class="app">
+  <section class="hero">
+    <span class="badge"><span data-i="bolt" data-c="url(#gG)"></span> Smart Appeal Generator</span>
+    <h1>ZAMIN MODS<br>NUMBER UNBAN WEB</h1>
+    <p>Answer a few quick questions. Once your report is ready, the Gmail compose page opens automatically and all you need to do is press <b>Send</b>.</p>
+    <div class="madeby"><span data-i="crown" data-c="url(#gGold)"></span>This website was created by Zamin</div>
+  </section>
+
+  <!-- How to Use (one short card) -->
+  <div class="panel guide" id="guide">
+    <div class="sh"><div class="l"><span data-i="sparkle" data-c="url(#gGold)"></span>How to Use</div><span class="pro">5 EASY STEPS</span></div>
+    <ol class="gshort">
+      <li><b>1</b><span>Enter your banned number and your name.</span></li>
+      <li><b>2</b><span>Pick your situation and the email style.</span></li>
+      <li><b>3</b><span>Wait for the 5 second countdown.</span></li>
+      <li><b>4</b><span>Gmail or your email app opens with the report filled in.</span></li>
+      <li><b>5</b><span>Press <em>Send</em> and wait for WhatsApp's reply.</span></li>
+    </ol>
+    <div class="gtip"><span data-i="warn" data-c="url(#gGold)"></span>
+      <div><b>Tip:</b> Send only one appeal and wait 72 hours before sending another.</div></div>
+  </div>
+
+  <div class="layout">
+    <!-- MAIN -->
+    <div class="panel glow">
+      <div class="chead">
+        <div class="avatar"><img src="https://i.postimg.cc/W1Mgkzbm/file-00000000aa508210a8ea4c1b3cd5e794.png" alt="Assistant" onerror="this.outerHTML='<span style=&quot;position:relative;z-index:1;display:flex;animation:spin2 5s linear infinite reverse&quot;>'+icon('sparkle','#fff')+'</span>'"></div>
+        <div class="cinfo">
+          <b>Appeal Assistant <span data-i="verified" data-c="#53bdeb"></span></b>
+          <div class="st"><i class="online"></i><span>by <strong style="color:var(--gold1)">Zamin</strong> &middot; </span><span id="stLbl">online</span></div>
+        </div>
+        <button class="restart" onclick="restart()" title="Restart"><span data-i="refresh" data-c="#fff"></span></button>
+      </div>
+      <div class="progress" id="prog"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="plabel" id="plabel">Step 1 / 6</div>
+
+      <div class="chat" id="chat"></div>
+
+      <div class="composer" id="composer">
+        <input id="inp" placeholder="Type here..." autocomplete="off">
+        <button class="sendb" id="sendBtn" onclick="submitInput()"><span data-i="send" data-c="#fff"></span></button>
+      </div>
+
+      <div class="done" id="done">
+        <div class="ring">
+          <svg class="rg" viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52" fill="none" stroke-width="9"/>
+            <circle class="pg" id="pg" cx="60" cy="60" r="52" fill="none" stroke-width="9" stroke-dasharray="327" stroke-dashoffset="0"/></svg>
+          <div class="num" id="cnt">5</div>
+        </div>
+        <h3>Your report is ready!</h3>
+        <p class="sub" id="doneS">Gmail compose opens in <b id="cnt2">5</b> seconds. When it opens, just press <b>Send</b>.</p>
+
+        <div class="sum" id="sum"></div>
+        <div class="speed"><b>Best chance to be seen:</b> use each official route once: <i>1</i> send this email, <i>2</i> tap "Request a review" inside the app, <i>3</i> submit the official form. Sending the same appeal again and again does not make it faster.</div>
+
+        <div class="acts">
+          <button class="btn main" onclick="goGmail()"><span data-i="send" data-c="#032014"></span> Open Gmail now</button>
+          <button class="btn warn" id="cancelBtn" onclick="cancelAuto()"><span data-i="pause" data-c="url(#gGold)"></span> Stop auto-open</button>
+        </div>
+        <div class="acts">
+          <button class="btn" id="gmailAppBtn" style="display:none" onclick="openGmailApp()"><span data-i="send" data-c="url(#gG)"></span> Gmail app</button>
+          <button class="btn" onclick="sendMailto()"><span data-i="mail" data-c="url(#gSky)"></span> Mail app</button>
+          <button class="btn" onclick="copyMail()"><span data-i="copy" data-c="url(#gG)"></span> Copy email</button>
+          <button class="btn" onclick="window.open('https://www.whatsapp.com/contact/','_blank','noopener')"><span data-i="ext" data-c="url(#gSky)"></span> Official form</button>
+          <button class="btn" onclick="restart()"><span data-i="refresh" data-c="url(#gG)"></span> Start over</button>
+        </div>
+        <div class="manual">
+          <p>If the To, Subject or message box opens empty, copy each part below and paste it into Gmail.</p>
+          <div class="acts" style="margin-top:0">
+            <button class="btn sm" onclick="copyPart('to')"><span data-i="copy" data-c="url(#gGold)"></span> Copy To</button>
+            <button class="btn sm" onclick="copyPart('subject')"><span data-i="copy" data-c="url(#gGold)"></span> Copy Subject</button>
+            <button class="btn sm" onclick="copyPart('body')"><span data-i="copy" data-c="url(#gGold)"></span> Copy Message</button>
+          </div>
+        </div>
+        <details>
+          <summary>Preview the email</summary>
+          <div class="mail" id="mail"></div>
+        </details>
+      </div>
+    </div>
+
+    <!-- SIDE -->
+    <div class="side">
+      <div class="panel">
+        <div class="sh"><div class="l"><span data-i="shield" data-c="url(#gG)"></span>Smart Tips</div><span class="link" id="tipFor" style="text-decoration:none">general</span></div>
+        <div class="sb" id="tips"></div>
+      </div>
+
+      <div class="panel" id="trackerPanel">
+        <div class="sh"><div class="l"><span data-i="clock" data-c="url(#gSky)"></span>Appeal Tracker</div><button class="link" onclick="clearLog()">Clear</button></div>
+        <div class="sb" id="log"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="panel guide" id="faq" style="margin-top:20px;margin-bottom:0">
+    <div class="sh"><div class="l"><span data-i="help" data-c="url(#gSky)"></span>FAQ</div><span class="pro">QUICK ANSWERS</span></div>
+    <details class="fq"><summary>How long does a review take?</summary><p>WhatsApp does not publish a fixed time. It is usually a few days, sometimes longer. Many temporary bans lift by themselves, so check the app again before appealing.</p></details>
+    <details class="fq"><summary>Can this tool unban my number?</summary><p>No. It only prepares a clear appeal email and opens it for you. The decision is made by WhatsApp (Meta) and nobody can guarantee or force it.</p></details>
+    <details class="fq"><summary>Which report type should I choose?</summary><p>Choose the one that is actually true for you. A truthful, polite appeal is reviewed better than an exaggerated one.</p></details>
+    <details class="fq"><summary>Should I send the appeal many times?</summary><p>No. Repeated appeals do not speed things up and can slow the review. Send it once, then wait at least 72 hours. The tracker shows your countdown.</p></details>
+    <details class="fq"><summary>How can my appeal reach WhatsApp faster?</summary><p>There is no shortcut. The best you can do is use each official route once: this email, "Request a review" inside the app, and the official WhatsApp contact form. Short, accurate and complete details help the team read it quickly.</p></details>
+    <details class="fq"><summary>Is my information stored?</summary><p>No. Everything stays in your browser. Only the small appeal tracker is saved on your own device, and you can clear it any time.</p></details>
+  </div>
+
+  <div class="notice">
+    <span data-i="warn" data-c="url(#gGold)"></span>
+    <div><b>Important:</b> This tool only prepares an appeal email and opens it in Gmail. You send the email yourself.
+    Lifting a ban is WhatsApp's (Meta's) decision, and no tool can guarantee or bypass it. Never give anyone money, OTPs or verification codes.</div>
+  </div>
+
+  <footer>
+    Website created by <b>Zamin</b> &middot; PRO X ZAMIN<br>
+    Not affiliated with WhatsApp or Meta
+  </footer>
+</div>
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+  <div class="dh">
+    <div class="brand">
+      <div class="logo logoimg"><img src="https://i.postimg.cc/W1Mgkzbm/file-00000000aa508210a8ea4c1b3cd5e794.png" alt="UNBAN WEB logo" onerror="this.parentNode.style.background='linear-gradient(135deg,#25D366,#128C7E)';this.parentNode.innerHTML=icon('chat','#fff')"></div>
+      <div><h2>Menu</h2><small>Created by <b>Zamin</b></small></div>
+    </div>
+    <button class="dclose" onclick="closeMenu()" aria-label="Close menu"><span data-i="close" data-c="#fff"></span></button>
+  </div>
+
+  <div class="dsec">Navigate</div>
+  <button class="dlink" onclick="goTo('top')"><span data-i="home" data-c="url(#gG)"></span>Home</button>
+  <button class="dlink" onclick="goTo('guide')"><span data-i="sparkle" data-c="url(#gGold)"></span>How to use</button>
+  <button class="dlink" onclick="goTo('trackerPanel')"><span data-i="clock" data-c="url(#gGold)"></span>Appeal tracker</button>
+  <button class="dlink" onclick="goTo('faq')"><span data-i="help" data-c="url(#gSky)"></span>FAQ</button>
+
+  <div class="dsec">Our channels</div>
+  <div class="dchan">
+    <a class="ch tg" href="https://t.me/KINGPROFESSORBACK" target="_blank" rel="noopener">
+      <div class="ic" data-i="telegram" data-c="#fff"></div>
+      <div class="tx"><b>Telegram <span data-i="verified" data-c="url(#gGold)"></span></b><span>Updates, tools and support</span></div>
+      <div class="go">JOIN</div>
+    </a>
+    <a class="ch yt" href="https://www.youtube.com/@PROXZAMIN-z9l" target="_blank" rel="noopener">
+      <div class="ic" data-i="youtube" data-c="#fff"></div>
+      <div class="tx"><b>YouTube <span data-i="verified" data-c="url(#gGold)"></span></b><span>Videos and tutorials</span></div>
+      <div class="go">WATCH</div>
+    </a>
+  </div>
+
+  <div class="dsec">Official links</div>
+  <a class="dlink" href="https://www.whatsapp.com/contact/" target="_blank" rel="noopener"><span data-i="mail" data-c="url(#gG)"></span>WhatsApp contact form<span class="ext" data-i="ext" data-c="#fff"></span></a>
+  <a class="dlink" href="https://faq.whatsapp.com/" target="_blank" rel="noopener"><span data-i="help" data-c="url(#gSky)"></span>WhatsApp Help Center<span class="ext" data-i="ext" data-c="#fff"></span></a>
+
+  <div class="dfoot">Website created by <b>Zamin</b><br>Not affiliated with WhatsApp or Meta</div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+var SUPPORT='support@support.whatsapp.com';
+function $(id){return document.getElementById(id)}
+
+/* ===== premium icon set ===== */
+var P={
+ crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z" fill-opacity=".25"/><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/><path d="M5 21h14"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4V5z" fill-opacity=".25"/><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9.5h8M8 12.5h5"/>',
+ send:'<path d="M21 3L3 10.5l6.5 2.5L12 19.5 21 3z" fill-opacity=".25"/><path d="M21 3L3 10.5l6.5 2.5L12 19.5 21 3z"/><path d="M9.5 13L21 3"/>',
+ telegram:'<path d="M21.5 4L2.8 11.2c-.8.3-.8 1.4 0 1.6l4.6 1.6 1.8 5.5c.2.6 1 .8 1.4.3l2.6-2.6 4.6 3.4c.6.4 1.4.1 1.6-.6L23 5c.2-.8-.6-1.4-1.5-1z" stroke="none"/>',
+ youtube:'<rect x="2" y="5" width="20" height="14" rx="4.5" stroke="none"/><path d="M10 9l5.5 3L10 15V9z" fill="#c40000" stroke="none"/>',
+ bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill-opacity=".25"/><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+ sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" fill-opacity=".3"/><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/>',
+ verified:'<path d="M12 2l2.6 2 3.2-.2 1 3 2.7 1.8-1 3 1 3-2.7 1.8-1 3-3.2-.2L12 22l-2.6-2-3.2.2-1-3L2.5 15.4l1-3-1-3L5.2 7.6l1-3 3.2.2L12 2z" stroke="none"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2"/>',
+ refresh:'<path d="M20 11a8 8 0 10-2.3 5.7" fill="none"/><path d="M20 4v7h-7" fill="none"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z" fill-opacity=".25"/><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none"/>',
+ clock:'<circle cx="12" cy="12" r="9" fill-opacity=".25"/><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2" fill="none"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="3" fill-opacity=".25"/><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5L12 13l8.5-5.5" fill="none"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="3" fill-opacity=".25"/><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2" fill="none"/>',
+ pause:'<rect x="6" y="5" width="4" height="14" rx="1.5" fill-opacity=".3"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill-opacity=".3"/><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/>',
+ warn:'<path d="M12 3l10 18H2L12 3z" fill-opacity=".25"/><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5" fill="none"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7" fill="none"/>',
+ dtick:'<path d="M2 13l4 4L14 8" fill="none"/><path d="M10 15l1.5 1.5L20 8" fill="none"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h10" fill="none"/>',
+ close:'<path d="M6 6l12 12M18 6L6 18" fill="none"/>',
+ home:'<path d="M4 11l8-7 8 7v9H4v-9z" fill-opacity=".25"/><path d="M4 11l8-7 8 7v9H4v-9z"/><path d="M10 20v-5h4v5" fill="none"/>',
+ help:'<circle cx="12" cy="12" r="9" fill-opacity=".25"/><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 114.6 1.2c-.8 1.2-2.2 1.5-2.2 3M12 17.2v.3" fill="none"/>',
+ ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5" fill="none"/>'
+};
+function icon(name,color){
+  var c=color||'#fff';
+  return '<svg class="i" viewBox="0 0 24 24" fill="'+c+'" stroke="'+c+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(P[name]||'')+'</svg>';
+}
+function hydrate(root){
+  root=root||document;
+  var els=root.querySelectorAll('[data-i]');
+  for(var k=0;k<els.length;k++){
+    var el=els[k];
+    if(el.getAttribute('data-done'))continue;
+    el.innerHTML=icon(el.getAttribute('data-i'),el.getAttribute('data-c'));
+    el.setAttribute('data-done','1');
+    if(el.tagName==='SPAN')el.style.display='inline-flex';
+  }
+}
+hydrate();
+
+/* ===== floating bubbles ===== */
+(function(){
+  var cols=['#25D366','#34e0c8','#38bdf8','#ff7ad9','#ffe08a','#9dff6a'],w=$('floaters');
+  for(var i=0;i<14;i++){
+    var d=document.createElement('div');d.className='float';
+    var s=26+Math.random()*34;
+    d.style.cssText='left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+(s*.75)+'px;background:'+cols[i%cols.length]+';animation-duration:'+(14+Math.random()*16)+'s;animation-delay:'+(-Math.random()*20)+'s';
+    w.appendChild(d);
+  }
+})();
+
+/* ===== tips ===== */
+var TIPS={
+ login:['If it says "Login not available right now", it is often temporary. Wait a few hours and try again.','Use the latest official WhatsApp and a stable internet connection.','Do not request SMS codes again and again, it can lead to a longer wait.'],
+ hacked:['Turn on two-step verification as soon as you regain access.','Choose this only if it is really true and describe honestly what happened.','Warn your contacts not to answer odd messages sent from your number.'],
+ spam:['Avoid bulk, broadcast or unwanted messages to people who have not saved your number.','Explain honestly what you were doing when the restriction appeared.','Short, polite and truthful appeals work best.'],
+ business:['Write your business name and what you sell in the extra details.','Make sure your messages follow the WhatsApp Business Policy.','Use only the official Business app or API.'],
+ modified:['Uninstall GB WhatsApp or any modified app and install the official WhatsApp.','Be honest in your appeal that you used it and have stopped.','Do not log in to the modified app again while you wait.'],
+ general:['Send your appeal only once. Sending it repeatedly can slow down the review.','Always write your number with the country code (+92...).','Remove unofficial apps (GB WhatsApp etc.) and use only the official WhatsApp.'],
+ temporary:['A temporary ban usually lifts by itself within a few hours to a few days.','Do not keep re-registering or requesting OTPs, it can extend the ban.','First try "Request a review" inside the app.'],
+ permanent:['Tap "Request a review" in the app and also send this email.','Be honest in your email. False claims can get the appeal rejected.','A reply can take several days, so please be patient.'],
+ unsure:['Read the message on the ban screen carefully, it shows the ban type.','If it says "Try again in X hours", the ban is temporary.','If it says "This account is banned", it may be permanent.']
+};
+function renderTips(k){
+  k=k||'general';
+  $('tipFor').textContent=k;
+  var h='';for(var i=0;i<TIPS[k].length;i++){h+='<div class="tip"><span data-i="check" data-c="url(#gG)"></span><span>'+TIPS[k][i]+'</span></div>'}
+  $('tips').innerHTML=h;hydrate($('tips'));
+}
+
+/* ===== chat flow ===== */
+var state={},step=0,expecting=null,tone='formal',autoT=null,remain=5,CIRC=327;
+var chat=$('chat');
+function nowT(){return new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
+function scrollB(){chat.scrollTop=chat.scrollHeight}
+function bubble(txt,who){
+  var d=document.createElement('div');d.className='msg '+who;
+  var t=document.createElement('div');t.textContent=txt;d.appendChild(t);
+  var tm=document.createElement('div');tm.className='tm';tm.innerHTML=nowT()+(who==='me'?icon('dtick','#53bdeb'):'');
+  d.appendChild(tm);chat.appendChild(d);scrollB();
+}
+function aiSay(txt,delay){
+  return new Promise(function(res){
+    var t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';chat.appendChild(t);scrollB();
+    $('stLbl').textContent='typing...';
+    setTimeout(function(){t.remove();$('stLbl').textContent='online';bubble(txt,'ai');res()},delay||650);
+  });
+}
+function chips(list,cb){
+  var w=document.createElement('div');w.className='chips';
+  list.forEach(function(o){
+    var b=document.createElement('button');b.className='chip';b.textContent=o.label;
+    b.onclick=function(){w.remove();bubble(o.label,'me');cb(o.value)};
+    w.appendChild(b);
+  });
+  chat.appendChild(w);scrollB();
+}
+function setStep(n){
+  step=n;var s=$('prog').children;
+  for(var i=0;i<s.length;i++){s[i].className=i<n?'on':''}
+  $('plabel').textContent=n<6?('Step '+(n+1)+' / 6'):'Complete';
+}
+var firstRun=true;
+function lockInput(l,ph){$('inp').disabled=l;$('sendBtn').disabled=l;if(ph)$('inp').placeholder=ph;if(!l&&!firstRun)$('inp').focus({preventScroll:true})}
+
+async function start(){
+  cancelAuto(true);state={};tone='formal';setStep(0);chat.innerHTML='';
+  $('done').classList.remove('show');
+  $('composer').style.display='flex';$('chat').style.display='flex';$('prog').style.display='flex';$('plabel').style.display='block';
+  renderTips('general');lockInput(true);
+  await aiSay('Hello! I am your Appeal Assistant. After a few quick questions I will prepare your appeal email and open it in Gmail for you.',700);
+  await aiSay('First, what is your banned WhatsApp number? (include the country code, e.g. +92 3XX XXXXXXX)',750);
+  expecting='number';lockInput(false,'+92 3XX XXXXXXX');
+}
+async function submitInput(){
+  var v=$('inp').value.trim();if(!v||!expecting)return;
+  firstRun=false;
+  bubble(v,'me');$('inp').value='';
+  if(expecting==='number'){
+    if(v.replace(/\D/g,'').length<8||!/^\+?[0-9\s\-]+$/.test(v)){return aiSay('That number does not look right. Please enter it again with the country code, e.g. +923001234567.',500)}
+    state.number=v;expecting=null;lockInput(true);setStep(1);
+    await aiSay('Thank you! Now please type your full name.',600);expecting='name';lockInput(false,'Your full name');
+  }else if(expecting==='name'){
+    state.name=v;expecting=null;lockInput(true);setStep(2);
+    await aiSay('What is your situation? Pick the one that is true for you.',600);
+    chips([{label:'Temporary ban',value:'temporary'},{label:'Permanent ban',value:'permanent'},{label:'Cannot log in',value:'login'},{label:'Account hacked',value:'hacked'},{label:'Flagged for spam',value:'spam'},{label:'WhatsApp Business',value:'business'},{label:'Used modified app',value:'modified'}],askWhen);
+  }else if(expecting==='extra'){
+    state.extra=/^skip$/i.test(v)?'':v;expecting=null;lockInput(true);finish();
+  }
+}
+async function askWhen(type){
+  state.type=type;renderTips(type);setStep(3);
+  await aiSay('When did this happen?',550);
+  chips([{label:'Today',value:'today'},{label:'This week',value:'this week'},{label:'This month',value:'this month'},{label:'Earlier',value:'a while ago'}],askTone);
+}
+async function askTone(when){
+  state.when=when;setStep(4);
+  await aiSay('Which email style would you like?',550);
+  chips([{label:'Formal',value:'formal'},{label:'Short',value:'short'},{label:'Detailed',value:'detailed'}],askExtra);
+}
+async function askExtra(t){
+  tone=t;setStep(5);
+  await aiSay('Last question: any extra details, such as what happened before the ban? If not, type "skip".',650);
+  expecting='extra';lockInput(false,'Extra details or skip');
+}
+
+/* ===== email builder ===== */
+var SCEN={
+ temporary:{label:'Temporary ban',subj:'Appeal: temporary ban on WhatsApp number',
+  line:'I am writing to request a review of a temporary ban on my WhatsApp number.',
+  claim:'I use WhatsApp for personal communication and I am not aware of breaking the Terms of Service, so I believe this restriction may be a mistake.',
+  ask:'Please review my account and let me know if there is anything I should do to restore access.',
+  short:'Please review the temporary ban on my account. I believe it may be a mistake.'},
+ permanent:{label:'Permanent ban',subj:'Appeal: banned WhatsApp number',
+  line:'I am writing to request a manual review of the ban on my WhatsApp number.',
+  claim:'I am not aware of any violation of the Terms of Service and I believe this ban may have been applied in error.',
+  ask:'Kindly review my account and restore access if appropriate.',
+  short:'Please manually review the ban on my account. I believe it may be a mistake.'},
+ login:{label:'Cannot log in',subj:'Help: cannot log in to WhatsApp number',
+  line:'I am unable to log in to my WhatsApp account and would like help to understand why.',
+  claim:'I use the official WhatsApp app and I have not knowingly broken any rules.',
+  ask:'Please check my account status and tell me how I can regain access.',
+  short:'I cannot log in to my account. Please check its status and help me regain access.'},
+ hacked:{label:'Account hacked',subj:'Urgent: hacked or stolen WhatsApp account',
+  line:'I am writing because I believe my WhatsApp account was accessed by someone else without my permission.',
+  claim:'Any activity that may have caused a restriction was not carried out by me. I am securing my account with two-step verification.',
+  ask:'Please review the account activity and help me recover and secure my number.',
+  short:'My account was accessed without my permission. Please help me recover and secure it.'},
+ spam:{label:'Flagged for spam',subj:'Appeal: account restricted for suspected spam',
+  line:'My WhatsApp number was restricted for suspected spam and I would like to ask for a review.',
+  claim:'I do not intend to send bulk or unwanted messages. If my activity looked like spam, it was not intentional, and I will follow the Terms of Service going forward.',
+  ask:'Please review my account and restore access if appropriate.',
+  short:'My account was flagged for spam. This was not intentional. Please review it.'},
+ business:{label:'WhatsApp Business',subj:'Appeal: banned WhatsApp Business number',
+  line:'I am writing to request a review of the ban on my WhatsApp Business number.',
+  claim:'My business uses WhatsApp to talk with customers who have contacted us, and I am committed to following the WhatsApp Business Policy.',
+  ask:'Please review the account and restore access, or tell me what I need to change.',
+  short:'My WhatsApp Business number was banned. Please review it. I will follow the Business Policy.'},
+ modified:{label:'Used a modified app',subj:'Appeal: ban after using an unofficial WhatsApp app',
+  line:'I am writing to appeal the ban on my WhatsApp number.',
+  claim:'I admit that I previously used an unofficial or modified version of WhatsApp. I have uninstalled it and I will use only the official app from now on.',
+  ask:'I kindly ask for a second chance and a review of my account.',
+  short:'I used an unofficial app before, but I have uninstalled it and now use only the official WhatsApp. Please review my account.'}
+};
+function build(){
+  var d=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  var sc=SCEN[state.type]||SCEN.permanent,ex=state.extra,body;
+  var subject=sc.subj+' '+state.number;
+  if(tone==='short'){
+    body='Hello WhatsApp Support,\n\n'+sc.short+'\n\nNumber: '+state.number+'\nSituation: '+sc.label+'\nWhen: '+state.when+(ex?'\nDetails: '+ex:'')+'\n\nThank you,\n'+state.name;
+  }else if(tone==='detailed'){
+    body='Dear WhatsApp Support Team,\n\n'+sc.line+'\n\nAccount details\n- Phone number    : '+state.number+'\n- Account holder  : '+state.name+'\n- Situation       : '+sc.label+'\n- When it started : '+state.when+'\n- Date of appeal  : '+d+'\n'+(ex?'\nAdditional information:\n'+ex+'\n':'')+'\n'+sc.claim+'\n\n'+sc.ask+'\n\nI understand and will follow WhatsApp\'s Terms of Service. I would be grateful for any guidance on how to avoid this in the future.\n\nThank you for your time and assistance.\n\nSincerely,\n'+state.name+'\n'+state.number;
+  }else{
+    body='Dear WhatsApp Support Team,\n\n'+sc.line+'\n\nNumber         : '+state.number+'\nAccount Holder : '+state.name+'\nSituation      : '+sc.label+'\nWhen           : '+state.when+'\nDate           : '+d+'\n'+(ex?'Details        : '+ex+'\n':'')+'\n'+sc.claim+'\n\n'+sc.ask+'\n\nThank you for your time.\n\nBest regards,\n'+state.name+'\n'+state.number;
+  }
+  return{subject:subject,body:body};
+}
+function gmailUrl(){
+  var m=build();
+  return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(SUPPORT)+'&su='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body);
+}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+
+/* ===== finish -> auto open Gmail compose ===== */
+async function finish(){
+  setStep(6);
+  await aiSay('Great! Your report is ready. I am opening the Gmail compose page now. Just press Send there.',750);
+  await new Promise(function(r){setTimeout(r,500)});
+  $('chat').style.display='none';$('composer').style.display='none';$('prog').style.display='none';$('plabel').style.display='none';
+  var m=build();
+  $('sum').innerHTML=
+    '<div><span>Number</span><b>'+esc(state.number)+'</b></div>'+
+    '<div><span>Name</span><b>'+esc(state.name)+'</b></div>'+
+    '<div><span>Situation</span><b>'+esc((SCEN[state.type]||SCEN.permanent).label)+'</b></div>'+
+    '<div><span>Send to</span><b>'+SUPPORT+'</b></div>';
+  $('mail').textContent='To: '+SUPPORT+'\nSubject: '+m.subject+'\n\n'+m.body;
+  $('doneS').innerHTML=(isMobile()?'Your email app opens in ':'Gmail compose opens in ')+'<b id="cnt2">5</b> seconds with WhatsApp Support and your report already filled in. Just press <b>Send</b>.';
+  $('gmailAppBtn').style.display=isMobile()?'inline-flex':'none';
+  $('cancelBtn').style.display='inline-flex';
+  $('done').classList.add('show');hydrate($('done'));
+  burst();startCountdown();
+}
+function startCountdown(){
+  remain=5;paint();
+  if(autoT)clearInterval(autoT);
+  autoT=setInterval(function(){
+    remain--;
+    if(remain<=0){clearInterval(autoT);autoT=null;goGmail();return}
+    paint();
+  },1000);
+}
+function paint(){
+  $('cnt').textContent=remain;
+  var c2=$('cnt2');if(c2)c2.textContent=remain;
+  $('pg').style.strokeDashoffset=CIRC*(1-remain/5);
+}
+function cancelAuto(silent){
+  if(autoT){clearInterval(autoT);autoT=null}
+  if(!silent&&$('done').classList.contains('show')){
+    $('doneS').innerHTML='Auto-open stopped. When you are ready, press <b>Open Gmail now</b>.';
+    $('cnt').textContent='||';$('cancelBtn').style.display='none';
+  }
+}
+function isMobile(){return /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)}
+function isIOS(){return /iPhone|iPad|iPod/i.test(navigator.userAgent)}
+function mailtoUrl(){
+  var m=build();
+  return 'mailto:'+SUPPORT+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body.replace(/\n/g,'\r\n'));
+}
+function gmailAppUrl(){
+  var m=build();
+  if(isIOS()){
+    return 'googlegmail:///co?to='+encodeURIComponent(SUPPORT)+'&subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body);
+  }
+  /* Android: open the Gmail app directly with To, Subject and Body */
+  return 'intent:mailto:'+SUPPORT+'#Intent;action=android.intent.action.SENDTO;package=com.google.android.gm;'+
+    'S.android.intent.extra.SUBJECT='+encodeURIComponent(m.subject)+';'+
+    'S.android.intent.extra.TEXT='+encodeURIComponent(m.body)+';end';
+}
+/* Phones: the Gmail website ignores compose links, so open the email app directly (mailto).
+   Computers: open the Gmail website compose page. */
+function goGmail(){
+  if(autoT){clearInterval(autoT);autoT=null}
+  logAppeal();
+  if(isMobile()){toast('Opening your email app...');window.location.href=mailtoUrl()}
+  else{toast('Opening Gmail...');window.location.href=gmailUrl()}
+}
+function sendMailto(){
+  logAppeal();window.location.href=mailtoUrl();
+}
+function openGmailApp(){
+  logAppeal();toast('Opening Gmail app...');window.location.href=gmailAppUrl();
+}
+function copyMail(){
+  var m=build(),txt='To: '+SUPPORT+'\nSubject: '+m.subject+'\n\n'+m.body;
+  function fb(){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();toast('Copied')}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast('Copied')}).catch(fb)}else{fb()}
+}
+function copyText(txt,label){
+  function fb(){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();toast(label+' copied')}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(label+' copied')}).catch(fb)}else{fb()}
+}
+function copyPart(which){
+  var m=build();
+  if(which==='to')copyText(SUPPORT,'Address');
+  else if(which==='subject')copyText(m.subject,'Subject');
+  else copyText(m.body,'Message');
+}
+function openMenu(){$('drawer').classList.add('show');$('overlay').classList.add('show');document.body.style.overflow='hidden'}
+function closeMenu(){$('drawer').classList.remove('show');$('overlay').classList.remove('show');document.body.style.overflow=''}
+function goTo(id){
+  closeMenu();
+  setTimeout(function(){
+    if(id==='top'){window.scrollTo({top:0,behavior:'smooth'});return}
+    var el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  },320);
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+function restart(){start()}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}
+
+/* ===== tracker (localStorage) ===== */
+var KEY='appeal_pro_log_v2';
+function getLog(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function setLog(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function logAppeal(){var a=getLog();a.unshift({number:state.number,ts:Date.now()});setLog(a.slice(0,8));renderLog()}
+function clearLog(){setLog([]);renderLog()}
+function renderLog(){
+  var a=getLog();
+  if(!a.length){$('log').innerHTML='<div class="empty">No appeals sent yet. They will be tracked here after you send one.</div>';return}
+  var h='';
+  a.forEach(function(x){
+    var left=Math.max(0,Math.ceil(72-(Date.now()-x.ts)/36e5));
+    var dt=new Date(x.ts).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+    h+='<div class="log"><div class="t"><span>'+esc(x.number)+'</span><span>'+dt+'</span></div>'+
+       '<div class="cd '+(left?'wait':'ok')+'"><span data-i="'+(left?'clock':'check')+'" data-c="url(#'+(left?'gGold':'gG')+')"></span>'+
+       (left?('Wait about '+left+' hours before sending again'):'You can send another appeal if needed')+'</div></div>';
+  });
+  $('log').innerHTML=h;hydrate($('log'));
+}
+
+/* ===== confetti ===== */
+function burst(){
+  var cv=$('confetti'),cx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  var cols=['#25D366','#34e0c8','#38bdf8','#ff7ad9','#ffe08a','#9dff6a','#ffffff'],ps=[];
+  for(var i=0;i<150;i++)ps.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*16,vy:-Math.random()*15-4,s:5+Math.random()*7,c:cols[Math.random()*cols.length|0],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:1});
+  (function f(){
+    cx.clearRect(0,0,cv.width,cv.height);var alive=false;
+    ps.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.r+=p.vr;p.l-=.008;
+      if(p.l>0&&p.y<cv.height+20){alive=true;cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);cx.restore()}
+    });
+    if(alive)requestAnimationFrame(f);else cx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+
+$('inp').addEventListener('keydown',function(e){if(e.key==='Enter')submitInput()});
+renderLog();start();
+</script>
+</body>
+</html>
